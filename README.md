@@ -17,8 +17,10 @@ A Spring Boot 3.3.x microservice project with a standard layered architecture (c
 
 ## Project Structure
 
+AgileBuilder CLI 1.2.6+ expands dotted package names into folders for both source sets. Earlier versions write a single folder with dots. Generate into a fresh directory when upgrading.
+
 ```
-src/main/java/<%= packageName %>/                       # Package root (directory rendered from packageName)
+src/main/java/<%= packageName.split('.').join('/') %>/                       # Package root (directory rendered from packageName)
 ├── Application.java                               # Bootstrap class
 ├── controller/                                      # Controller layer: REST endpoints
 │   ├── HealthController.java                        # /api/health health check
@@ -34,7 +36,7 @@ src/main/java/<%= packageName %>/                       # Package root (director
     ├── GlobalExceptionHandler.java                  # Global exception handling
     └── ResourceNotFoundException.java               # Resource-not-found exception
 src/main/resources/application.yml                   # App config (port <%= port %>)
-src/test/java/<%= packageName %>/controller/  # MockMvc test examples
+src/test/java/<%= packageName.split('.').join('/') %>/controller/  # MockMvc test examples
 ```
 
 ## Quick Start

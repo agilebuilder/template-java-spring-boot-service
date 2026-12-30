@@ -31,6 +31,9 @@ variables:
       type: input
       message: Java package name
       default: com.example.demo
+      required: true
+      metadata:
+        pathFormat: dotted
     - name: javaVersion
       type: list
       message: Java version

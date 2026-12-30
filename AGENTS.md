@@ -6,14 +6,14 @@
 
 ## Directory Structure and Responsibilities
 
-- `src/main/java/<%= packageName %>/`
+- `src/main/java/<%= packageName.split('.').join('/') %>/`
   - `controller/`: REST controllers — parameter validation and response assembly only; no business logic
   - `service/`: business logic layer; controllers access data through services
   - `repository/`: data access layer; `ItemRepository` is currently an in-memory implementation (ConcurrentHashMap) — replace it with Spring Data JPA/MyBatis when connecting a real database
   - `model/`: domain models (POJOs)
   - `common/`: `ApiResponse` (unified response body), `GlobalExceptionHandler` (global exceptions), business exception classes
 - `src/main/resources/application.yml`: application config; server port <%= port %>
-- `src/test/java/<%= packageName %>/`: tests mirroring the main structure
+- `src/test/java/<%= packageName.split('.').join('/') %>/`: tests mirroring the main structure
 
 ## Coding Conventions
 

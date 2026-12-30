@@ -17,8 +17,10 @@
 
 ## 目录结构
 
+请使用 AgileBuilder CLI 1.2.6 或更新版本生成工程。主代码和测试代码的目录都会按包名分层。旧版会生成单个带点的目录，升级后请在空目录重新生成。
+
 ```
-src/main/java/<%= packageName %>/                       # 包根目录（目录名由 packageName 变量渲染）
+src/main/java/<%= packageName.split('.').join('/') %>/                       # 包根目录（目录名由 packageName 变量渲染）
 ├── Application.java                               # 启动类
 ├── controller/                                      # 控制器层：REST 端点
 │   ├── HealthController.java                        # /api/health 健康检查
@@ -34,7 +36,7 @@ src/main/java/<%= packageName %>/                       # 包根目录（目录�
     ├── GlobalExceptionHandler.java                  # 全局异常处理
     └── ResourceNotFoundException.java               # 资源不存在异常
 src/main/resources/application.yml                   # 应用配置（端口 <%= port %>）
-src/test/java/<%= packageName %>/controller/  # MockMvc 测试示例
+src/test/java/<%= packageName.split('.').join('/') %>/controller/  # MockMvc 测试示例
 ```
 
 ## 快速开始
